@@ -9,14 +9,16 @@ from pathlib import Path
 CONFIG_PATH = Path.home() / ".config" / "pesu" / "config.toml"
 
 MODES = ("tamil", "english", "tanglish", "codemix")
+BACKENDS = ("mlx", "hf")
 
 
 @dataclass(frozen=True)
 class Config:
     mode: str = "tamil"
     hotkey: str = "right_option"
-    transcriber: str = "mlx_whisper"
-    model: str = "mlx-community/whisper-large-v3-turbo"
+    transcriber: str = "mlx"
+    mlx_model: str = "mlx-community/whisper-large-v3-turbo"
+    hf_model: str = "vasista22/whisper-tamil-medium"
     language: str = "ta"
     sample_rate: int = 16_000
 
@@ -24,7 +26,7 @@ class Config:
 def load_config(path: Path | None = None) -> Config:
     """Read config from `path` (default CONFIG_PATH). Missing file or keys use defaults.
 
-    Unknown keys are ignored. Raises ValueError for an unknown mode.
+    Unknown keys are ignored. Raises ValueError for an unknown mode or transcriber.
     """
     path = path or CONFIG_PATH
     data: dict = {}
@@ -36,4 +38,6 @@ def load_config(path: Path | None = None) -> Config:
     cfg = Config(**{k: v for k, v in data.items() if k in known})
     if cfg.mode not in MODES:
         raise ValueError(f"unknown mode {cfg.mode!r}; expected one of {MODES}")
+    if cfg.transcriber not in BACKENDS:
+        raise ValueError(f"unknown transcriber {cfg.transcriber!r}; expected one of {BACKENDS}")
     return cfg

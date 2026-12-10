@@ -50,5 +50,42 @@ def record(
     typer.echo(f"Wrote {out} ({len(audio) / SAMPLE_RATE:.2f}s)")
 
 
+@app.command()
+def transcribe(
+    file: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="Audio file.")],
+    backend: Annotated[
+        str | None, typer.Option(help="Transcriber backend: mlx or hf. Default from config.")
+    ] = None,
+    config_path: Annotated[
+        Path, typer.Option("--config", help="Config file to read.")
+    ] = CONFIG_PATH,
+) -> None:
+    """Transcribe an audio file and print the text, load time and transcription time."""
+    import time
+
+    from pesu.audio import load_audio
+    from pesu.transcribers import BACKENDS, get_transcriber
+
+    cfg = load_config(config_path)
+    backend = backend or cfg.transcriber
+    if backend not in BACKENDS:
+        raise typer.BadParameter(f"expected one of {BACKENDS}", param_hint="--backend")
+    model = cfg.mlx_model if backend == "mlx" else cfg.hf_model
+
+    audio = load_audio(file)
+    transcriber = get_transcriber(backend, model=model, language=cfg.language)
+
+    start = time.perf_counter()
+    transcriber.load()
+    load_seconds = time.perf_counter() - start
+
+    result = transcriber.transcribe(audio)
+    typer.echo(result.text)
+    typer.echo(
+        f"backend: {backend}  language: {result.language}  "
+        f"load: {load_seconds:.2f}s  transcribe: {result.seconds:.2f}s"
+    )
+
+
 if __name__ == "__main__":
     app()

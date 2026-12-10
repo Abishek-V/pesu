@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import pytest
 from typer.testing import CliRunner
 
 from pesu import __version__
@@ -23,3 +24,17 @@ def test_config_file_overrides_defaults(tmp_path: Path):
     cfg = load_config(path)
     assert cfg.mode == "english"
     assert cfg.sample_rate == 16_000
+
+
+def test_config_transcriber_defaults():
+    cfg = Config()
+    assert cfg.transcriber == "mlx"
+    assert cfg.mlx_model == "mlx-community/whisper-large-v3-turbo"
+    assert cfg.hf_model == "vasista22/whisper-tamil-medium"
+
+
+def test_config_rejects_unknown_transcriber(tmp_path: Path):
+    path = tmp_path / "config.toml"
+    path.write_text('transcriber = "bogus"\n')
+    with pytest.raises(ValueError):
+        load_config(path)

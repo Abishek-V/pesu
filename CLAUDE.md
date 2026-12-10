@@ -50,7 +50,7 @@ User config lives at `~/.config/pesu/config.toml`. Read it with `tomllib` (stdli
 |---|---|---|
 | M0 | Project scaffold (uv, ruff, pytest, src layout), typer CLI, config loader with defaults | Done |
 | M1 | Recorder (sounddevice, 16 kHz mono, in memory), energy-based silence trimmer, `pesu record` | Done |
-| M2 | Transcriber interface + first backend | Not started |
+| M2 | Transcriber interface, `mlx` (mlx-whisper) and `hf` (transformers on MPS) backends, `pesu transcribe` | Done |
 | M3 | Formatter interface + `tamil` mode | Not started |
 | M4 | `english` mode | Not started |
 | M5 | Inserter (paste at cursor) | Not started |
