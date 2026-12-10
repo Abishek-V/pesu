@@ -1,0 +1,11 @@
+# Tamil filler words for the `tamil` mode. Edit freely; no code changes needed.
+# Entries are matched as whole words (split on spaces). Multi-word entries are allowed.
+
+# Removed wherever they appear.
+anywhere = ["ம்ம்", "ம்ம்ம்", "உம்ம்"]
+
+# Removed only at the start of a sentence (start of text, or after . ? !).
+sentence_start = ["அது வந்து", "அப்புறம்"]
+
+# Words whose doubling is grammatical ("மெல்ல மெல்ல"); never collapsed as a stutter.
+keep_repeated = ["மெல்ல", "சின்ன", "வேற", "கொஞ்சம்", "தனி"]
