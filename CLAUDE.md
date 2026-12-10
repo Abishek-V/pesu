@@ -49,12 +49,12 @@ User config lives at `~/.config/pesu/config.toml`. Read it with `tomllib` (stdli
 | Module | Description | Status |
 |---|---|---|
 | M0 | Project scaffold (uv, ruff, pytest, src layout), typer CLI, config loader with defaults | Done |
-| M1 | Config: full schema and validation (basic loader landed in M0) | Not started |
-| M2 | Recorder | Not started |
-| M3 | Transcriber interface + first backend | Not started |
-| M4 | Formatter interface + `tamil` mode | Not started |
-| M5 | `english` mode | Not started |
-| M6 | Inserter (paste at cursor) | Not started |
-| M7 | Right Option hotkey + pipeline wiring | Not started |
-| M8 | `tanglish` mode | Not started |
-| M9 | `codemix` mode | Not started |
+| M1 | Recorder (sounddevice, 16 kHz mono, in memory), energy-based silence trimmer, `pesu record` | Done |
+| M2 | Transcriber interface + first backend | Not started |
+| M3 | Formatter interface + `tamil` mode | Not started |
+| M4 | `english` mode | Not started |
+| M5 | Inserter (paste at cursor) | Not started |
+| M6 | Right Option hotkey + pipeline wiring | Not started |
+| M7 | `tanglish` mode | Not started |
+| M8 | `codemix` mode | Not started |
+| M9 | TBD | Not started |
