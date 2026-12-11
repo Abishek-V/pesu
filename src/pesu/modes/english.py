@@ -77,6 +77,7 @@ def clean_translation(text: str) -> str:
 
 class EnglishMode(Formatter):
     name = "english"
+    system_prompt = SYSTEM_PROMPT
 
     def __init__(self, model: str | None = None, cleaner: Formatter | None = None) -> None:
         if cleaner is None:
@@ -110,7 +111,7 @@ class EnglishMode(Formatter):
         from mlx_lm.sample_utils import make_sampler
 
         messages = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": self.system_prompt},
             {"role": "user", "content": tamil},
         ]
         prompt = _with_generation_cue(

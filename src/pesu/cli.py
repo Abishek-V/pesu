@@ -143,6 +143,56 @@ def paste(
     typer.echo("Pasted.")
 
 
+@app.command("eval")
+def eval_(
+    clips: Annotated[
+        Path, typer.Option(exists=True, file_okay=False, help="Folder of .wav clips.")
+    ] = Path("data/bakeoff"),
+    out: Annotated[Path, typer.Option(help="Markdown report to write.")] = Path(
+        "data/eval/report.md"
+    ),
+    llm: Annotated[bool, typer.Option(help="Also run codemix through the LLM.")] = True,
+    config_path: Annotated[
+        Path, typer.Option("--config", help="Config file to read.")
+    ] = CONFIG_PATH,
+) -> None:
+    """Run the eval clips through every mode and write a side-by-side report."""
+    from dataclasses import replace
+
+    from pesu import evaluate, modes
+    from pesu.audio import load_audio
+    from pesu.pipeline import Pipeline
+
+    cfg = load_config(config_path)
+    paths = sorted(clips.glob("*.wav"))
+    if not paths:
+        raise typer.BadParameter(f"no .wav files in {clips}", param_hint="--clips")
+
+    transcriber = Pipeline.from_config(cfg).transcriber
+    rules = replace(cfg, codemix_llm=False)
+    formatters = {mode: modes.get_formatter(mode, rules) for mode in modes.AVAILABLE}
+    if llm:
+        formatters["codemix (llm)"] = modes.get_formatter("codemix", replace(cfg, codemix_llm=True))
+
+    typer.echo(f"Loading models, then running {len(paths)} clips...")
+    transcriber.load()
+    for formatter in formatters.values():
+        formatter.load()
+    results = evaluate.run_eval({p.name: load_audio(p) for p in paths}, transcriber, formatters)
+    model = cfg.mlx_model if cfg.transcriber == "mlx" else cfg.hf_model
+    report = evaluate.render_report(
+        results,
+        {
+            "clips": str(clips),
+            "transcriber": f"{cfg.transcriber} ({model})",
+            "english_model": cfg.english_model,
+        },
+    )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(report, encoding="utf-8")
+    typer.echo(f"Wrote {out}")
+
+
 @app.command()
 def listen(
     mode: Annotated[str | None, typer.Option(help="Starting mode. Default from config.")] = None,

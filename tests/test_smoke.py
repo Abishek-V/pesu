@@ -52,3 +52,7 @@ def test_config_rejects_unknown_hotkey(tmp_path: Path):
     path.write_text('hotkey = "caps_lock"\n')
     with pytest.raises(ValueError):
         load_config(path)
+
+
+def test_config_codemix_llm_default_off():
+    assert Config().codemix_llm is False

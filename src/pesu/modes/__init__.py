@@ -7,7 +7,7 @@ from pesu.modes.base import Formatter
 
 __all__ = ["Formatter", "format_text", "get_formatter"]
 
-AVAILABLE = ("tamil", "english")
+AVAILABLE = ("tamil", "english", "tanglish", "codemix")
 
 
 def get_formatter(mode: str, cfg: Config | None = None) -> Formatter:
@@ -21,6 +21,18 @@ def get_formatter(mode: str, cfg: Config | None = None) -> Formatter:
         from pesu.modes.english import EnglishMode
 
         return EnglishMode(model=cfg.english_model)
+    if mode == "tanglish":
+        from pesu.modes.tanglish import TanglishMode
+
+        return TanglishMode()
+    if mode == "codemix":
+        if cfg.codemix_llm:
+            from pesu.modes.codemix import CodemixLlmMode
+
+            return CodemixLlmMode(model=cfg.english_model)
+        from pesu.modes.codemix import CodemixMode
+
+        return CodemixMode()
     raise ValueError(f"unknown or unimplemented mode {mode!r}; available: {AVAILABLE}")
 
 

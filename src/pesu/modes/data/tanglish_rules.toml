@@ -1,0 +1,44 @@
+# ISO 15919 -> chat-style Tanglish spelling, for `tanglish` mode. Edit freely; no code changes.
+# Rules are regexes applied in order to each run of Tamil text after it is converted to ISO.
+# `{V}` stands for any ISO vowel; `^` is the start of the word. Leftover diacritics are dropped.
+# Order matters: dental t (த) rules run before retroflex ṭ (ட) becomes plain t.
+
+rules = [
+    # ற
+    ["ṉṟ", "ndr"],      # நன்றி nandri
+    ["ṟṟ", "tr"],       # காற்று kaatru
+    ["ṟ", "r"],
+    # nasal + stop
+    ["ṅk", "ng"],       # தங்கம் thangam
+    ["ñc", "nj"],       # மஞ்சள் manjal
+    ["mp", "mb"],       # ரொம்ப romba
+    ["[nṉ]t", "ndh"],   # வந்து vandhu
+    # த (dental t)
+    ["tt", "th"],       # பத்து pathu
+    ["^t", "th"],       # தமிழ் thamizh
+    ["(?<={V})t(?={V})", "dh"],  # அது adhu
+    # ட (retroflex ṭ)
+    ["ṇṭ", "nd"],       # வண்டி vandi
+    ["ṭṭ", "tt"],       # பட்டு pattu
+    ["(?<={V})ṭ(?={V})", "d"],   # படம் padam
+    ["ṭ", "t"],
+    # க, ச
+    ["(?<={V})k(?={V})", "g"],   # மகன் magan
+    ["cc", "ch"],       # பச்சை pachai
+    ["c(?!h)", "s"],     # சரி sari, பேசு pesu (not the ch made above)
+    # ஃப
+    ["ḥp", "f"],        # ஃபோன் fon
+    ["ḥ", ""],
+    # long vowels
+    ["ā", "aa"],        # நான் naan
+    ["ī", "ee"],        # நீ nee
+    ["ū", "oo"],        # ஊர் oor
+    ["ē", "e"],
+    ["ō", "o"],
+    # other consonants
+    ["ḻ", "zh"],        # தமிழ் thamizh
+    ["ḷ", "l"],
+    ["[ṇṉṅ]", "n"],
+    ["ñ", "nj"],
+    ["[śṣ]", "sh"],
+]

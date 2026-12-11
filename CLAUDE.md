@@ -2,7 +2,7 @@
 
 Local, macOS-only Tamil dictation. Hold **Right Option**, speak Tamil, release, and the text is pasted at the cursor in the chosen mode.
 
-Modes: `tamil`, `english` (now); `tanglish`, `codemix` (later).
+Modes: `tamil`, `english`, `tanglish`, `codemix`.
 
 Everything runs locally. No cloud APIs.
 
@@ -60,6 +60,10 @@ User config lives at `~/.config/pesu/config.toml`. Read it with `tomllib` (stdli
   - Threads: the tap on main only queues actions; a controller thread starts/stops the recorder; one worker thread owns the models and does all loading and inference (keeps MLX on one thread).
   - Sounds: `Tink` at start, `Pop` at stop, via `afplay`; `sounds = false` turns them off. Clips under 0.3 s after trimming are ignored.
   - Needs Accessibility and Input Monitoring for the terminal; `check_permissions()` asks macOS to prompt, then fails with the panes to enable.
+- **`codemix` mode** (`modes/codemix.py`, `modes/data/codemix_lexicon.toml`): cleans with `tamil`, then swaps English loanwords written in Tamil script for English (~240 words, several Tamil spellings each). A listed suffix stays attached with a hyphen (`office-ல`); anything else is left alone, so `கார்த்திக்` never becomes "car". Native Tamil words that happen to mean the same thing (சம்பளம், சட்டை) are deliberately not in the lexicon.
+  - `codemix_llm = true` uses `CodemixLlmMode` (Sarvam-Translate via `english_model`) instead. **It doesn't work with Sarvam:** every target phrasing we tried, even plain `Tamil`, came back as full English. Leave it off unless `english_model` becomes a general instruct model.
+- **`tanglish` mode** (`modes/tanglish.py`, `modes/data/tanglish_rules.toml`): `codemix` first, then each run of Tamil characters goes to ISO 15919 with indic-transliteration's `tamil_superscripted` scheme (its `tamil` scheme guesses voiced consonants: க → gha), then through ordered regex rules to chat spelling (thamizh, adhu, nandri, pesu). Latin, digits and punctuation are never transliterated (the library would turn `.` into `।`).
+- **`pesu eval [--clips] [--out] [--no-llm]`** transcribes `data/bakeoff/*.wav` once and writes every mode's output side by side to `data/eval/report.md`. There are no reference transcripts, so it's for reading, not scoring. The bake-off clips contain no English loanwords.
 - **M4 acceptance:** the 5-sentence <2 s benchmark was skipped by choice. Spot checks on an M5 took 0.3–0.5 s per sentence once the model was loaded.
 
 ## Status
@@ -73,6 +77,5 @@ User config lives at `~/.config/pesu/config.toml`. Read it with `tomllib` (stdli
 | M4 | `english` mode | Done |
 | M5 | Inserter (paste at cursor), `pesu paste` | Done |
 | M6 | Right Option hotkey + pipeline wiring, `pesu listen` | Done |
-| M7 | `tanglish` mode | Not started |
-| M8 | `codemix` mode | Not started |
-| M9 | TBD | Not started |
+| M7 | `tanglish` + `codemix` modes, `pesu eval` | Done |
+| M8 | TBD | Not started |

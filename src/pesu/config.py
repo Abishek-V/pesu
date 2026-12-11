@@ -21,6 +21,7 @@ class Config:
     mlx_model: str = "mlx-community/whisper-large-v3-turbo"
     hf_model: str = "vasista22/whisper-tamil-medium"
     english_model: str = "mlx-community/sarvam-translate-mlx-4bit"
+    codemix_llm: bool = False  # codemix through english_model instead of the lexicon
     language: str = "ta"
     sample_rate: int = 16_000
     sounds: bool = True

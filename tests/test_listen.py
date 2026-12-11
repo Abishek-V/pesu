@@ -89,8 +89,10 @@ def test_cycle_discards_clip_switches_mode_and_warms():
     assert t.sounds == [START_SOUND]
     assert t.d.mode == "english" and t.echoed == ["mode: english"]
     assert t.pipeline.warmed == ["english"]
-    feed(t.d, PRESS, CYCLE, RELEASE)
-    assert t.d.mode == "tamil" and t.echoed[-1] == "mode: tamil"
+    for mode in ["tanglish", "codemix", "tamil"]:
+        feed(t.d, PRESS, CYCLE, RELEASE)
+        assert t.d.mode == mode and t.echoed[-1] == f"mode: {mode}"
+    assert t.pipeline.runs == []
 
 
 def test_chord_discards_clip():
