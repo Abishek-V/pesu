@@ -54,6 +54,12 @@ User config lives at `~/.config/pesu/config.toml`. Read it with `tomllib` (stdli
 - **Inserter** (`inserter.py`, pyobjc): puts the text on the clipboard, posts Cmd+V with Command as the only flag (so a held Option can't leak in), then restores the previous clipboard (every item and type) after 0.5 s, unless something else changed it first. Pasted text is marked `org.nspasteboard.TransientType` so clipboard managers skip it.
   - Posting keys needs Accessibility permission for the host app (the terminal, for now). Without it, `insert()` raises `PermissionError` and leaves the text on the clipboard.
 - **`pesu paste TEXT [--delay 3] [--no-restore]`** pastes into the focused app after a delay, for manual checks.
+- **`pesu listen`** (`hotkey.py`, `pipeline.py`, `listen.py`): hold Right Option to dictate; Right Option+M cycles through `modes.AVAILABLE` and prints the mode.
+  - The hotkey is a Quartz event tap on the main thread using raw key codes, not pynput: no new dependency, and no keyboard-layout lookups off the main thread (a known crash on macOS 14+).
+  - Right Option+M is swallowed (no "µ" typed). Any other key while Right Option is held passes through and discards the clip. The tap callback always passes keys on if it fails.
+  - Threads: the tap on main only queues actions; a controller thread starts/stops the recorder; one worker thread owns the models and does all loading and inference (keeps MLX on one thread).
+  - Sounds: `Tink` at start, `Pop` at stop, via `afplay`; `sounds = false` turns them off. Clips under 0.3 s after trimming are ignored.
+  - Needs Accessibility and Input Monitoring for the terminal; `check_permissions()` asks macOS to prompt, then fails with the panes to enable.
 - **M4 acceptance:** the 5-sentence <2 s benchmark was skipped by choice. Spot checks on an M5 took 0.3–0.5 s per sentence once the model was loaded.
 
 ## Status
@@ -66,7 +72,7 @@ User config lives at `~/.config/pesu/config.toml`. Read it with `tomllib` (stdli
 | M3 | Formatter interface + `tamil` mode | Done |
 | M4 | `english` mode | Done |
 | M5 | Inserter (paste at cursor), `pesu paste` | Done |
-| M6 | Right Option hotkey + pipeline wiring | Not started |
+| M6 | Right Option hotkey + pipeline wiring, `pesu listen` | Done |
 | M7 | `tanglish` mode | Not started |
 | M8 | `codemix` mode | Not started |
 | M9 | TBD | Not started |

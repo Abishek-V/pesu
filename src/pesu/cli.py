@@ -143,5 +143,27 @@ def paste(
     typer.echo("Pasted.")
 
 
+@app.command()
+def listen(
+    mode: Annotated[str | None, typer.Option(help="Starting mode. Default from config.")] = None,
+    config_path: Annotated[
+        Path, typer.Option("--config", help="Config file to read.")
+    ] = CONFIG_PATH,
+) -> None:
+    """Hold Right Option to dictate; Right Option+M switches mode. Ctrl+C to quit."""
+    from pesu import listen as listen_mod
+    from pesu.modes import AVAILABLE
+
+    cfg = load_config(config_path)
+    mode = mode or cfg.mode
+    if mode not in AVAILABLE:
+        raise typer.BadParameter(f"expected one of {AVAILABLE}", param_hint="--mode")
+    try:
+        listen_mod.run_listen(cfg, mode, echo=typer.echo)
+    except PermissionError as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(1) from e
+
+
 if __name__ == "__main__":
     app()

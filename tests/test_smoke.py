@@ -38,3 +38,17 @@ def test_config_rejects_unknown_transcriber(tmp_path: Path):
     path.write_text('transcriber = "bogus"\n')
     with pytest.raises(ValueError):
         load_config(path)
+
+
+def test_config_sounds_default_on(tmp_path: Path):
+    assert Config().sounds is True
+    path = tmp_path / "config.toml"
+    path.write_text("sounds = false\n")
+    assert load_config(path).sounds is False
+
+
+def test_config_rejects_unknown_hotkey(tmp_path: Path):
+    path = tmp_path / "config.toml"
+    path.write_text('hotkey = "caps_lock"\n')
+    with pytest.raises(ValueError):
+        load_config(path)
