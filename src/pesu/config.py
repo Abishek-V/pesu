@@ -19,6 +19,7 @@ class Config:
     transcriber: str = "mlx"
     mlx_model: str = "mlx-community/whisper-large-v3-turbo"
     hf_model: str = "vasista22/whisper-tamil-medium"
+    english_model: str = "mlx-community/sarvam-translate-mlx-4bit"
     language: str = "ta"
     sample_rate: int = 16_000
 

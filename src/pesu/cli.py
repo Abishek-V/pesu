@@ -87,5 +87,36 @@ def transcribe(
     )
 
 
+@app.command("format")
+def format_(
+    text: Annotated[str, typer.Argument(help="Tamil text to format.")],
+    mode: Annotated[str | None, typer.Option(help="Output mode. Default from config.")] = None,
+    config_path: Annotated[
+        Path, typer.Option("--config", help="Config file to read.")
+    ] = CONFIG_PATH,
+) -> None:
+    """Format text in a mode and print the result, load time and format time."""
+    import time
+
+    from pesu import modes
+
+    cfg = load_config(config_path)
+    mode = mode or cfg.mode
+    try:
+        formatter = modes.get_formatter(mode, cfg)
+    except ValueError as e:
+        raise typer.BadParameter(str(e), param_hint="--mode") from e
+
+    start = time.perf_counter()
+    formatter.load()
+    load_seconds = time.perf_counter() - start
+
+    start = time.perf_counter()
+    result = formatter.format(text)
+    format_seconds = time.perf_counter() - start
+    typer.echo(result)
+    typer.echo(f"mode: {mode}  load: {load_seconds:.2f}s  format: {format_seconds:.2f}s")
+
+
 if __name__ == "__main__":
     app()

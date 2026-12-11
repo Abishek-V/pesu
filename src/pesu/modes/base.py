@@ -11,5 +11,9 @@ class Formatter(ABC):
 
     name: ClassVar[str]
 
+    def load(self) -> None:
+        """Load any model the mode needs, so the first `format()` is fast. Default: nothing."""
+        return None
+
     @abstractmethod
     def format(self, text: str) -> str: ...
