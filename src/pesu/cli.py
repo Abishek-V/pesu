@@ -118,5 +118,30 @@ def format_(
     typer.echo(f"mode: {mode}  load: {load_seconds:.2f}s  format: {format_seconds:.2f}s")
 
 
+@app.command()
+def paste(
+    text: Annotated[str, typer.Argument(help="Text to paste.")],
+    delay: Annotated[
+        float, typer.Option(min=0, help="Seconds to wait, so you can click into a text field.")
+    ] = 3.0,
+    restore: Annotated[
+        bool, typer.Option(help="Put the previous clipboard back after pasting.")
+    ] = True,
+) -> None:
+    """Paste text at the cursor of the focused app after a delay."""
+    import time
+
+    from pesu.inserter import Inserter
+
+    typer.echo(f"Pasting in {delay:g}s, click into a text field...")
+    time.sleep(delay)
+    try:
+        Inserter(restore=restore).insert(text)
+    except PermissionError as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(1) from e
+    typer.echo("Pasted.")
+
+
 if __name__ == "__main__":
     app()

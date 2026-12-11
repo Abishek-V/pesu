@@ -51,6 +51,9 @@ User config lives at `~/.config/pesu/config.toml`. Read it with `tomllib` (stdli
   - The model's MLX chat template keeps only the text after the last `": "` in the system message and never opens the model turn. `english.py` handles both, so keep `SYSTEM_PROMPT` ending in `Target language: English`.
   - The model misreads Indian grouping, so numbers go in ungrouped and its answer is regrouped Indian-style.
 - **`pesu format TEXT [--mode]`** prints a mode's output with load and format times, for manual checks.
+- **Inserter** (`inserter.py`, pyobjc): puts the text on the clipboard, posts Cmd+V with Command as the only flag (so a held Option can't leak in), then restores the previous clipboard (every item and type) after 0.5 s, unless something else changed it first. Pasted text is marked `org.nspasteboard.TransientType` so clipboard managers skip it.
+  - Posting keys needs Accessibility permission for the host app (the terminal, for now). Without it, `insert()` raises `PermissionError` and leaves the text on the clipboard.
+- **`pesu paste TEXT [--delay 3] [--no-restore]`** pastes into the focused app after a delay, for manual checks.
 - **M4 acceptance:** the 5-sentence <2 s benchmark was skipped by choice. Spot checks on an M5 took 0.3–0.5 s per sentence once the model was loaded.
 
 ## Status
@@ -62,7 +65,7 @@ User config lives at `~/.config/pesu/config.toml`. Read it with `tomllib` (stdli
 | M2 | Transcriber interface, `mlx` (mlx-whisper) and `hf` (transformers on MPS) backends, `pesu transcribe` | Done |
 | M3 | Formatter interface + `tamil` mode | Done |
 | M4 | `english` mode | Done |
-| M5 | Inserter (paste at cursor) | Not started |
+| M5 | Inserter (paste at cursor), `pesu paste` | Done |
 | M6 | Right Option hotkey + pipeline wiring | Not started |
 | M7 | `tanglish` mode | Not started |
 | M8 | `codemix` mode | Not started |
