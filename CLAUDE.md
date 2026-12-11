@@ -44,6 +44,15 @@ User config lives at `~/.config/pesu/config.toml`. Read it with `tomllib` (stdli
 - **Keep diffs small.** One module or one concern per change. No drive-by refactors.
 - Tests go in `tests/`. Tests must not need a microphone, the network, or accessibility permissions; use fakes for hardware and OS calls.
 
+## Decisions so far
+
+- **Numbers** (`modes/numbers.py`, word lists in `modes/data/*.toml`): spoken Tamil numbers and Tamil numerals become digits. Indian grouping (`12,50,000`) applies to numbers of 5 or more digits; numbers of 4 or fewer digits, such as years, stay plain. Digit runs that start with 0 or have 10+ digits are left alone. A lone single digit stays a word, and `ஒரு` counts as a number only before a scale word.
+- **`english` mode**: cleans with `tamil` mode first, then translates with `english_model` (default `mlx-community/sarvam-translate-mlx-4bit`, Gemma 3 4B fine-tuned for Indic translation, GPL-3.0). We chose 4-bit; 8-bit was declined.
+  - The model's MLX chat template keeps only the text after the last `": "` in the system message and never opens the model turn. `english.py` handles both, so keep `SYSTEM_PROMPT` ending in `Target language: English`.
+  - The model misreads Indian grouping, so numbers go in ungrouped and its answer is regrouped Indian-style.
+- **`pesu format TEXT [--mode]`** prints a mode's output with load and format times, for manual checks.
+- **M4 acceptance:** the 5-sentence <2 s benchmark was skipped by choice. Spot checks on an M5 took 0.3–0.5 s per sentence once the model was loaded.
+
 ## Status
 
 | Module | Description | Status |

@@ -6,6 +6,7 @@ import re
 
 from pesu.config import Config
 from pesu.modes.base import Formatter
+from pesu.modes.numbers import regroup_numbers, ungroup_numbers
 
 # Must end with "Target language: English": the Sarvam-Translate MLX chat template keeps only
 # the text after the last ": " as the target language and renders its own trained prompt.
@@ -98,7 +99,9 @@ class EnglishMode(Formatter):
             self._model, self._tokenizer = mlx_lm.load(self.model)
 
     def format(self, text: str) -> str:
-        tamil = self.cleaner.format(text)
+        # The model misreads Indian grouping (50,00,000 -> 50,000,000) but keeps plain digits
+        # exactly, so send plain digits and re-group its answer Indian-style.
+        tamil = ungroup_numbers(self.cleaner.format(text))
         if not tamil:
             return ""
         self.load()
@@ -123,4 +126,4 @@ class EnglishMode(Formatter):
             max_tokens=min(512, 32 + 4 * len(tamil.split())),
             sampler=make_sampler(temp=0.0),
         )
-        return clean_translation(output)
+        return regroup_numbers(clean_translation(output))

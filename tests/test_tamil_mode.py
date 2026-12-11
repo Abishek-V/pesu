@@ -1,7 +1,12 @@
 import pytest
 
 from pesu.modes import Formatter, format_text, get_formatter
-from pesu.modes.numbers import indian_group, parse_tamil_numbers
+from pesu.modes.numbers import (
+    indian_group,
+    parse_tamil_numbers,
+    regroup_numbers,
+    ungroup_numbers,
+)
 from pesu.modes.tamil import TamilMode
 
 PAIRS = [
@@ -106,3 +111,30 @@ def test_custom_fillers_file(tmp_path):
     f = TamilMode(fillers_path=path)
     assert f.format("சரி அஅ நான் வந்தேன்") == "நான் வந்தேன்."
     assert f.format("ம்ம் மெல்ல மெல்ல") == "ம்ம் மெல்ல."
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ("இந்த வீடு 50,00,000 ரூபாய்.", "இந்த வீடு 5000000 ரூபாய்."),
+        ("1,25,00,000 and 12,500,000", "12500000 and 12500000"),
+        ("25,000 பேர், 1200", "25000 பேர், 1200"),
+        ("5,6 or 1, 2", "5,6 or 1, 2"),
+    ],
+)
+def test_ungroup_numbers(before, after):
+    assert ungroup_numbers(before) == after
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ("Rs. 5,000,000.", "Rs. 50,00,000."),
+        ("12500000 rupees", "1,25,00,000 rupees"),
+        ("25,000 people in 2024", "25,000 people in 2024"),
+        ("1.25 crores, 1,200", "1.25 crores, 1200"),
+        ("call 9876543210", "call 9876543210"),
+    ],
+)
+def test_regroup_numbers(before, after):
+    assert regroup_numbers(before) == after

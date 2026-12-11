@@ -147,7 +147,21 @@ def _regroup(match: re.Match[str]) -> str:
     return indian_group(int(digits))
 
 
+def _ungroup(match: re.Match[str]) -> str:
+    run = match.group()
+    return run.replace(",", "") if _GROUPED.fullmatch(run) else run
+
+
+def regroup_numbers(text: str) -> str:
+    """Re-group comma-grouped or plain digit runs Indian-style (see `indian_group`)."""
+    return _DIGIT_RUN.sub(_regroup, text)
+
+
+def ungroup_numbers(text: str) -> str:
+    """Drop grouping commas from numbers (50,00,000 -> 5000000); other commas stay."""
+    return _DIGIT_RUN.sub(_ungroup, text)
+
+
 def parse_tamil_numbers(text: str) -> str:
     """Turn spoken Tamil numbers and Tamil numerals into digits, grouped Indian-style."""
-    text = _words_to_digits(text.translate(_TAMIL_DIGITS))
-    return _DIGIT_RUN.sub(_regroup, text)
+    return regroup_numbers(_words_to_digits(text.translate(_TAMIL_DIGITS)))

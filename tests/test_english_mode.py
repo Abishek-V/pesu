@@ -46,7 +46,7 @@ def test_clean_translation(raw, clean):
 @pytest.fixture
 def fake_mlx_lm(monkeypatch):
     calls = types.SimpleNamespace(loads=[], prompts=[], kwargs=[], samplers=[], messages=[])
-    reply = types.SimpleNamespace(text='Here is the translation: "This house costs 50,00,000."')
+    reply = types.SimpleNamespace(text='Here is the translation: "This house costs 5,000,000."')
 
     class Tokenizer:
         def apply_chat_template(self, messages, add_generation_prompt, tokenize=True):
@@ -87,7 +87,7 @@ def test_english_mode_translates_cleaned_text(fake_mlx_lm):
     assert fake_mlx_lm.samplers and set(fake_mlx_lm.samplers) == {0.0}
     system, user = fake_mlx_lm.messages[0]
     assert system == {"role": "system", "content": SYSTEM_PROMPT}
-    assert user == {"role": "user", "content": "இந்த வீடு 50,00,000 ரூபாய்."}
+    assert user == {"role": "user", "content": "இந்த வீடு 5000000 ரூபாய்."}
     assert fake_mlx_lm.messages[1][1]["content"] == "வணக்கம்."
     kwargs = fake_mlx_lm.kwargs[0]
     assert kwargs["sampler"] == "sampler"
