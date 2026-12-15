@@ -1,6 +1,46 @@
+# Python / tooling
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
 dist/
+build/
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+config.toml
+
+# Model weights and caches (models download to ~/.cache/huggingface at runtime)
+models/
+*.safetensors
+*.gguf
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.mlpackage/
+*.mlmodel
+
+# Personal voice recordings and screen captures
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aiff
+*.caf
+*.mov
+*.mp4
+data/bakeoff/
+data/eval/
+
+# Claude Code local settings
+.claude/settings.local.json

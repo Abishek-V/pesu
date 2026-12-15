@@ -3,6 +3,8 @@ name = "pesu"
 version = "0.1.0"
 description = "Local, macOS-only Tamil dictation"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "huggingface-hub>=2.7.0",
