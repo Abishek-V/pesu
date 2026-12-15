@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Pesu · Local Tamil dictation for macOS</title>
+  <meta name="description" content="Speak Tamil, type anywhere. A local, privacy-first dictation tool for macOS. No audio leaves your Mac.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="wordmark">Pesu <span lang="ta">பேசு</span></p>
+    <h1>Speak Tamil.<br><em>Type anywhere.</em></h1>
+    <p class="lede">A local, privacy-first dictation tool for macOS.</p>
+    <p class="cta"><a class="button" href="https://github.com/Abishek-V/pesu">View on GitHub</a></p>
+    <figure class="demo">
+      <img src="demo/pesu_demo_img1.png" width="1774" height="887"
+           alt="Pesu running in a terminal, with the same spoken sentence pasted into Notes in four modes: Tamil, English, Tanglish and code-mixed.">
+    </figure>
+  </header>
+
+  <main>
+    <section aria-labelledby="privacy">
+      <h2 id="privacy">Your voice stays on your Mac</h2>
+      <ol class="promises">
+        <li>
+          <h3>No audio leaves your Mac</h3>
+          <p>Speech recognition and translation run locally on Apple Silicon. Nothing is sent to a cloud API.</p>
+        </li>
+        <li>
+          <h3>Audio is never saved</h3>
+          <p>A recording lives in memory only until it's transcribed, then it's gone.</p>
+        </li>
+        <li>
+          <h3>No accounts, no analytics</h3>
+          <p>No sign-up, no servers, no tracking. After the one-time model download, Pesu can run fully offline.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <div>
+            <h3>Hold Right Option and speak</h3>
+            <p>Say a sentence in Tamil, in any app you're typing in.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <div>
+            <h3>Release</h3>
+            <p>Whisper transcribes your speech on your Mac, and Pesu tidies it up: fillers out, numbers as digits.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <div>
+            <h3>The text appears at your cursor</h3>
+            <p>In Tamil, English, Tanglish or code-mixed Tamil. Press <kbd>Right Option</kbd>+<kbd>M</kbd> to switch.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="install">
+      <h2 id="install">Install</h2>
+      <p>Needs a Mac with Apple Silicon (M1 or later) and about 5&nbsp;GB of disk for the models.</p>
+      <pre><code>git clone https://github.com/Abishek-V/pesu.git
+cd pesu
+./scripts/install.sh</code></pre>
+      <p>Then run <code>uv run pesu listen</code>. The <a href="https://github.com/Abishek-V/pesu#install">README</a> covers macOS permissions and every option.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a class="button" href="https://github.com/Abishek-V/pesu">Pesu on GitHub</a></p>
+    <p class="fine">Open source under the MIT License. This page has no trackers, cookies or scripts.</p>
+  </footer>
+</body>
+</html>
