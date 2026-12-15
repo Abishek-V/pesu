@@ -1,4 +1,4 @@
-# Pesu - Tamil voice dictation for macOS, fully local, privacy-first .
+# Pesu - Tamil voice dictation for macOS, fully local, privacy-first.
 
 **Speak and get Tamil text at your cursor. Private by design: everything runs locally on your Mac.**
 
@@ -6,9 +6,8 @@ Hold **Right Option**, say a sentence in Tamil, release, and Pesu pastes it into
 are typing in: Notes, Slack, your browser, your editor. It can paste clean Tamil, an English
 translation, Tanglish, or Tamil with the English loanwords written in English.
 
-<img width="1837" height="856" alt="image" src="https://github.com/user-attachments/assets/ddb77a2f-a2cb-4578-913c-d8201e714fba" />
 
-
+![Dictating Tamil into Notes with Pesu](docs/demo/pesu_demo_img1.png)
 
 <!-- TODO: record docs/demo/demo.gif (see docs/demo/RECORDING.md), then replace the line below with:
 ![Dictating Tamil into Notes with Pesu](docs/demo/demo.gif) -->
@@ -61,7 +60,9 @@ scrollback until you clear it.
 - **Hold-to-talk anywhere.** One key, Right Option, works in any app that accepts typing.
 - **Four output modes**, switched with Right Option+M while dictating:
 
-  | Mode | Output for "ம்ம் நாளைக்கு மீட்டிங் இருக்கு, ஆபீஸ்ல பத்து மணிக்கு வா" |
+### Sample Text : "ம்ம் நாளைக்கு மீட்டிங் இருக்கு, ஆபீஸ்ல பத்து மணிக்கு வா"
+
+  | Mode | Output |
   |---|---|
   | `tamil` | நாளைக்கு மீட்டிங் இருக்கு, ஆபீஸ்ல 10 மணிக்கு வா. |
   | `english` | There's a meeting tomorrow, come to the office at 10 o'clock. |
