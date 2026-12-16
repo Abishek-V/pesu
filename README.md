@@ -13,6 +13,11 @@ translation, Tanglish, or Tamil with the English loanwords written in English.
 ![Dictating Tamil into Notes with Pesu](docs/demo/demo.gif) -->
 > **Demo GIF coming soon.** Hold Right Option, speak, release, and the text appears in Notes.
 
+
+## Workflow
+
+[![Architecture diagram of abishek-v/pesu](https://gitdiagram.com/abishek-v/pesu/diagram.png)](https://gitdiagram.com/abishek-v/pesu?utm_source=readme&utm_medium=picture)
+
 ## Contents
 
 - [Why privacy matters](#why-privacy-matters)
